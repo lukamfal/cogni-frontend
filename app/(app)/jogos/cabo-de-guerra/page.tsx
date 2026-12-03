@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { api, TugConfig } from '@/lib/api'
-import { GAMES, toast } from '@/lib/games'
+import { GAMES, canPlay, toast } from '@/lib/games'
+import { useAuth } from '@/hooks/useAuth'
+import PremiumGate from '@/components/games/PremiumGate'
 import DifficultyPicker from '@/components/games/DifficultyPicker'
 import GameResult from '@/components/games/GameResult'
 
@@ -14,6 +16,7 @@ const game = GAMES.tug
 
 export default function CaboDeGuerraPage() {
   const router = useRouter()
+  const { user } = useAuth()
   const [phase, setPhase] = useState<Phase>('pick')
   const [difficulty, setDifficulty] = useState('')
   const [cfg, setCfg] = useState<TugConfig | null>(null)
@@ -111,6 +114,8 @@ export default function CaboDeGuerraPage() {
       setLoading(false)
     }
   }
+
+  if (user && !canPlay(game, user.plan)) return <PremiumGate game={game} />
 
   if (phase === 'pick') return (
     <DifficultyPicker

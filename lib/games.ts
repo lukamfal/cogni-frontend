@@ -13,6 +13,8 @@ export interface GameMeta {
   href: string
   /** Short steps shown in the tutorial and before each game. */
   howTo: string[]
+  /** Only for the Premium plan. */
+  premium?: boolean
 }
 
 export const GAMES: Record<GameId, GameMeta> = {
@@ -68,7 +70,7 @@ export const GAMES: Record<GameId, GameMeta> = {
     id: 'race', icon: '🏎️', name: 'Corrida', tag: 'Reflexo', tags: ['Reflexo', 'Atenção'],
     short: 'Largue quando o sinal ficar verde',
     long: 'Espere o semáforo ficar verde e toque o mais rápido que puder para o seu carro ganhar a corrida. Treina atenção e reflexo.',
-    color: 'var(--race-color)', bg: 'var(--race-bg)', href: '/jogos/corrida',
+    color: 'var(--race-color)', bg: 'var(--race-bg)', href: '/jogos/corrida', premium: true,
     howTo: [
       'O semáforo acende vermelho e depois amarelo.',
       'Quando ficar verde, toque na tela o mais rápido que puder.',
@@ -80,7 +82,7 @@ export const GAMES: Record<GameId, GameMeta> = {
     id: 'tug', icon: '🪢', name: 'Cabo de Guerra', tag: 'Agilidade', tags: ['Agilidade', 'Coordenação'],
     short: 'Toque rápido para puxar a corda',
     long: 'Toque no botão várias vezes para puxar a corda para o seu lado antes do tempo acabar. Treina agilidade e coordenação.',
-    color: 'var(--tug-color)', bg: 'var(--tug-bg)', href: '/jogos/cabo-de-guerra',
+    color: 'var(--tug-color)', bg: 'var(--tug-bg)', href: '/jogos/cabo-de-guerra', premium: true,
     howTo: [
       'Espere a contagem 3, 2, 1.',
       'Toque no botão PUXAR várias vezes seguidas.',
@@ -91,6 +93,12 @@ export const GAMES: Record<GameId, GameMeta> = {
 }
 
 export const GAME_LIST = Object.values(GAMES)
+
+/** Whether this person can open the game (Premium games need the Premium plan). */
+export const canPlay = (game: GameMeta, plan: string | undefined) => !game.premium || plan === 'premium'
+
+/** Where a game card leads: the game, or the plans page when it is locked. */
+export const gameHref = (game: GameMeta, plan: string | undefined) => (canPlay(game, plan) ? game.href : `/planos?jogo=${game.id}`)
 
 export const DIFF_LABELS: Record<string, string> = { easy: 'Fácil', medium: 'Médio', hard: 'Difícil' }
 

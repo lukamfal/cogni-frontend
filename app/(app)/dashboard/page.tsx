@@ -7,7 +7,7 @@ import { useAuth } from '@/hooks/useAuth'
 import Tutorial from '@/components/Tutorial'
 import CareRequests from '@/components/CareRequests'
 import { api, Summary, BestScore, GameSession } from '@/lib/api'
-import { GAMES, GAME_LIST, DIFF_LABELS, GameId, isSameDay } from '@/lib/games'
+import { GAMES, GAME_LIST, DIFF_LABELS, GameId, canPlay, gameHref, isSameDay } from '@/lib/games'
 
 const DAILY_GOAL = 3
 const PLAN_ORDER: GameId[] = ['math', 'word', 'race', 'face', 'memory', 'tug']
@@ -34,7 +34,8 @@ export default function DashboardPage() {
   // Today's plan: the first game not played yet today, at the level the backend suggests.
   const today = (history ?? []).filter(s => s.finished_at && isSameDay(new Date(s.finished_at), new Date()))
   const done = Math.min(DAILY_GOAL, today.length)
-  const next = GAMES[PLAN_ORDER.find(id => !today.some(s => s.game_type === id)) ?? 'memory']
+  // Premium games only enter the plan for people who have Premium.
+  const next = GAMES[PLAN_ORDER.find(id => canPlay(GAMES[id], user?.plan) && !today.some(s => s.game_type === id)) ?? 'memory']
 
   useEffect(() => {
     if (history === null) return
@@ -103,8 +104,8 @@ export default function DashboardPage() {
           {GAME_LIST.map(g => {
             const myBest = best.filter(b => b.game_type === g.id).sort((a, b) => b.score - a.score)[0]
             return (
-              <Link href={g.href} key={g.id} className="game-tile card">
-                <div className="gt-top"><span className="gt-icon">{g.icon}</span><span className="gt-tag">{g.tag}</span></div>
+              <Link href={gameHref(g, user?.plan)} key={g.id} className={`game-tile card ${canPlay(g, user?.plan) ? '' : 'locked'}`}>
+                <div className="gt-top"><span className="gt-icon">{g.icon}</span><span className={`gt-tag ${g.premium ? 'premium' : ''}`}>{g.premium ? (canPlay(g, user?.plan) ? '⭐ Premium' : '🔒 Premium') : g.tag}</span></div>
                 <div className="gt-name">{g.name}</div>
                 <div className="gt-desc">{g.short}</div>
                 {myBest && <div className="gt-best">Melhor: {myBest.score} pts</div>}

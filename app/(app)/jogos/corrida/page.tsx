@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { api, RaceConfig } from '@/lib/api'
-import { GAMES, toast } from '@/lib/games'
+import { GAMES, canPlay, toast } from '@/lib/games'
+import { useAuth } from '@/hooks/useAuth'
+import PremiumGate from '@/components/games/PremiumGate'
 import DifficultyPicker from '@/components/games/DifficultyPicker'
 import GameResult from '@/components/games/GameResult'
 
@@ -50,6 +52,7 @@ function TrafficLight({ light }: { light: Light }) {
 
 export default function CorridaPage() {
   const router = useRouter()
+  const { user } = useAuth()
   const [phase, setPhase] = useState<Phase>('pick')
   const [difficulty, setDifficulty] = useState('')
   const [cfg, setCfg] = useState<RaceConfig | null>(null)
@@ -190,6 +193,8 @@ export default function CorridaPage() {
       setLoading(false)
     }
   }
+
+  if (user && !canPlay(game, user.plan)) return <PremiumGate game={game} />
 
   if (phase === 'pick') return (
     <DifficultyPicker

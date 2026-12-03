@@ -89,6 +89,8 @@ export default function AuthForm({ kind }: { kind: 'signin' | 'signup' }) {
           {loading ? (up ? 'Criando conta...' : 'Entrando...') : (up ? 'Criar conta grátis' : 'Entrar')}
         </button>
 
+        {!up && <Link href="/esqueci-senha" className="link" style={{ alignSelf: 'center' }}>Esqueci a senha</Link>}
+
         {up && (
           <p className="auth-switch" style={{ fontSize: '.8rem' }}>
             Ao criar a conta, você confirma que leu o <Link href="/aviso" className="link" target="_blank">aviso importante</Link>:

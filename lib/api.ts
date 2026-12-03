@@ -40,6 +40,21 @@ export const api = {
       }),
 
     me: () => request<User>('/profiles/me'),
+
+    // Esqueci a senha: código por e-mail, depois a senha nova.
+    forgotPassword: (email: string) =>
+      request<{ detail: string }>('/auth/forgot-password', { method: 'POST', body: JSON.stringify({ email }) }),
+    verifyResetCode: (email: string, code: string) =>
+      request<{ reset_token: string }>('/auth/verify-reset-code', { method: 'POST', body: JSON.stringify({ email, code }) }),
+    resetPassword: (reset_token: string, new_password: string) =>
+      request<{ detail: string }>('/auth/reset-password', { method: 'POST', body: JSON.stringify({ reset_token, new_password }) }),
+  },
+
+  // ── Plans ──────────────────────────────────────────
+  plans: {
+    get: () => request<PlansInfo>('/plans'),
+    activateTest: () => request<User>('/plans/test/activate', { method: 'POST' }),
+    cancelTest: () => request<User>('/plans/test/cancel', { method: 'POST' }),
   },
 
   // ── Scores ─────────────────────────────────────────
@@ -167,6 +182,9 @@ export const api = {
 
 // ── Types ─────────────────────────────────────────────
 export type Role = 'elder' | 'caregiver'
+export type Plan = 'free' | 'premium'
+
+export interface PlansInfo { current: Plan; premium_games: string[]; test_mode: boolean }
 
 export interface RaceConfig { session_id: number; rounds: number; opponents: number; cpu_min_ms: number; cpu_max_ms: number }
 export interface TugConfig { session_id: number; target_clicks: number; time_limit_seconds: number; countdown_seconds: number }
@@ -222,6 +240,7 @@ export interface User {
   name: string
   email: string
   role: Role
+  plan: Plan
   avatar_url: string | null
   is_active: boolean
   created_at: string
