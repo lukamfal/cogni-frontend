@@ -13,6 +13,8 @@ interface AuthContextType {
   login: (email: string, password: string) => Promise<void>
   register: (name: string, email: string, password: string, role: Role) => Promise<void>
   logout: () => void
+  /** Replace the signed-in user, e.g. after the plan changes. */
+  updateUser: (u: User) => void
 }
 
 const AuthContext = createContext<AuthContextType | null>(null)
@@ -22,8 +24,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true)
   const router = useRouter()
 
+  // The saved login lives in localStorage, which only exists in the browser,
+  // so it is read after mount to keep hydration in sync.
   useEffect(() => {
     const token = localStorage.getItem('cogni_token')
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (!token) { setLoading(false); return }
     api.auth.me()
       .then(setUser)
@@ -52,7 +57,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout, updateUser: setUser }}>
       {children}
     </AuthContext.Provider>
   )

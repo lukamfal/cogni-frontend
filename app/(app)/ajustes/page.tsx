@@ -50,6 +50,19 @@ export default function AjustesPage() {
         </div>
       </section>
 
+      {isPlayer && (
+        <section className="set-group card fade-up" style={{ animationDelay: '.07s' }}>
+          <div className="set-head">Seu plano</div>
+          <div className="set-row">
+            <div>
+              <div className="set-label">{user?.plan === 'premium' ? '⭐ Premium' : 'Grátis'}</div>
+              <div className="set-sub">{user?.plan === 'premium' ? 'Todos os jogos liberados' : 'Os jogos especiais são do Premium'}</div>
+            </div>
+            <button className="btn-small" onClick={() => router.push('/planos')}>Ver planos</button>
+          </div>
+        </section>
+      )}
+
       {isPlayer && <Followers />}
 
       {isPlayer && (

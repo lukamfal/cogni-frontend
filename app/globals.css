@@ -598,3 +598,23 @@ a.back { justify-content: flex-start; }
 .puxar.ativo { background: var(--tug-color); color: #fff; box-shadow: 0 8px 0 color-mix(in srgb, var(--tug-color) 60%, #000); }
 .puxar.ativo:active { transform: translateY(5px); box-shadow: 0 3px 0 color-mix(in srgb, var(--tug-color) 60%, #000); }
 .puxar-pop { display: inline-block; animation: pop .25s ease; }
+
+/* ---------- Esqueci a senha ---------- */
+.code-input { text-align: center; font-size: 2rem; font-weight: 800; letter-spacing: .6em; padding-left: calc(16px + .6em); font-variant-numeric: tabular-nums; }
+.reset-ok { font-size: 3rem; text-align: center; }
+
+/* ---------- Planos ---------- */
+.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.plan { position: relative; padding: 1.5rem 1.4rem; display: flex; flex-direction: column; gap: .8rem; }
+.plan.current { border: 2px solid var(--primary); }
+.plan.premium { background: linear-gradient(160deg, var(--hint-bg), var(--surface) 55%); }
+.plan-badge { position: absolute; top: -12px; left: 1.2rem; background: var(--primary); color: var(--on-primary); font-size: .72rem; font-weight: 800; padding: 3px 10px; border-radius: 20px; }
+.plan-name { font-size: 1.8rem; }
+.plan-price { font-weight: 800; font-size: 1.1rem; color: var(--text-secondary); }
+.plan-list { display: flex; flex-direction: column; gap: .5rem; padding-left: 1.1rem; color: var(--text-secondary); flex: 1; }
+.plan-ask { display: flex; gap: 12px; align-items: center; padding: 1rem 1.2rem; background: var(--hint-bg); border-color: var(--hint-border); }
+.plan-ask-icon { font-size: 1.8rem; }
+.chip.premium, .gt-tag.premium { background: var(--hint-bg); color: #8a6a12; border: 1px solid var(--hint-border); }
+:root[data-theme="dark"] .chip.premium, :root[data-theme="dark"] .gt-tag.premium { color: #e8c766; }
+.locked { opacity: .78; }
+@media (max-width: 600px) { .plans { grid-template-columns: minmax(0, 1fr); } }
