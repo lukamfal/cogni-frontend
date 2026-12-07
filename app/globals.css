@@ -25,6 +25,8 @@
   --word-color: #1a6b3c;   --word-bg: #e3eedd;
   --race-color: #b8432f;   --race-bg: #f7e3dc;
   --tug-color: #6a4fb3;    --tug-bg: #ebe4f6;
+  --pirate-color: #17707f; --pirate-bg: #dcedee;
+  --butterfly-color: #946500; --butterfly-bg: #f7ecd0;
   --good: #1a7f45; --good-bg: #e3f1e2;
   --bad: #b91c1c;  --bad-bg: #fbecea; --bad-border: #f0a8a0;
   --hint-bg: #fbf2d9; --hint-border: #ead391;
@@ -43,6 +45,7 @@
   --memory-color: #7aa7f0; --memory-bg: #17223a; --math-color: #e89a5f; --math-bg: #2e1f13;
   --face-color: #e584ad; --face-bg: #301a24; --word-color: #5cc488; --word-bg: #18291e;
   --race-color: #f08a74; --race-bg: #33201b; --tug-color: #b39bf0; --tug-bg: #251f36;
+  --pirate-color: #5fc3d1; --pirate-bg: #12262a; --butterfly-color: #ebbe55; --butterfly-bg: #2c2410;
   --good: #5fd08f; --good-bg: #133020; --bad: #f87171; --bad-bg: #2d1414; --bad-border: #7f2a2a;
   --hint-bg: #2a2410; --hint-border: #5c4d1a; --shadow: 0 2px 14px rgba(0,0,0,0.5);
   color-scheme: dark;
@@ -618,3 +621,44 @@ a.back { justify-content: flex-start; }
 :root[data-theme="dark"] .chip.premium, :root[data-theme="dark"] .gt-tag.premium { color: #e8c766; }
 .locked { opacity: .78; }
 @media (max-width: 600px) { .plans { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Ache o Pirata ---------- */
+.pirate-play { max-width: 760px; }
+.pirate-wanted { display: flex; align-items: center; gap: 14px; padding: .7rem 1rem; background: var(--pirate-bg); border-color: color-mix(in srgb, var(--pirate-color) 35%, transparent); }
+.pirate-wanted-pic { width: 52px; flex-shrink: 0; }
+.pirate-wanted-title { font-weight: 800; font-size: .9rem; color: var(--pirate-color); }
+.pirate-wanted-list { font-size: .95rem; line-height: 1.4; }
+.pirate-scene { position: relative; width: 100%; max-width: min(100%, 70vh); margin: 0 auto; aspect-ratio: 1; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); user-select: none; touch-action: manipulation; }
+.pirate-bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pirate-person { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 2px 1.5px rgba(0,0,0,.3)); }
+.pirate-fig { position: absolute; transform: translate(-50%, -50%); min-height: 0; padding: 0; border-radius: 12px; background: none; z-index: 1; }
+.pirate-fig:hover:not(:disabled) { z-index: 2; transform: translate(-50%, -50%) scale(1.07); }
+.pirate-fig:active:not(:disabled) { transform: translate(-50%, -50%) scale(.97); }
+.pirate-fig.wrong { outline: 3px solid var(--bad); outline-offset: 2px; background: rgba(185,28,28,.15); }
+.pirate-fig.found, .pirate-fig.reveal { z-index: 2; outline: 4px solid #2ecc71; outline-offset: 3px; border-radius: 50%; background: rgba(46,204,113,.25); }
+.pirate-fig.reveal { outline-color: #ffd23f; background: rgba(255,210,63,.3); animation: pirate-pulse 1s ease-in-out infinite; }
+.pirate-fig.shake { animation: pirate-shake .4s ease; }
+.pirate-fig.pop { animation: pirate-pop .45s cubic-bezier(.34,1.56,.64,1); }
+@keyframes pirate-shake { 0%,100% { transform: translate(-50%, -50%); } 25% { transform: translate(calc(-50% - 6px), -50%); } 75% { transform: translate(calc(-50% + 6px), -50%); } }
+@keyframes pirate-pop { 0% { transform: translate(-50%, -50%) scale(1); } 60% { transform: translate(-50%, -50%) scale(1.25); } 100% { transform: translate(-50%, -50%) scale(1.12); } }
+@keyframes pirate-pulse { 50% { outline-offset: 8px; } }
+.pirate-hint { position: absolute; top: 0; bottom: 0; width: 50%; background: rgba(15,20,17,.5); z-index: 2; pointer-events: none; }
+.pirate-hint.left { left: 0; } .pirate-hint.right { right: 0; }
+
+/* ---------- Pegue a Borboleta ---------- */
+.jardim { display: grid; gap: 10px; padding: 12px; border-radius: var(--radius); background: linear-gradient(180deg, #cfe8c4, #9fcf8c); box-shadow: var(--shadow); touch-action: manipulation; user-select: none; }
+:root[data-theme="dark"] .jardim { background: linear-gradient(180deg, #1f3a26, #16301d); }
+.flor { position: relative; aspect-ratio: 1; min-height: 0; border-radius: 18px; background: rgba(255,255,255,.35); border: 2px solid rgba(255,255,255,.45); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; overflow: hidden; }
+:root[data-theme="dark"] .flor { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.12); }
+.flor-planta { font-size: clamp(1.8rem, 7vw, 2.9rem); line-height: 1; opacity: .9; }
+.flor.ativa { border-color: #fff; background: rgba(255,255,255,.6); }
+:root[data-theme="dark"] .flor.ativa { background: rgba(255,255,255,.18); }
+.bicho { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -70%); font-size: clamp(3rem, 14vw, 4.6rem); line-height: 1; animation: bicho-in .16s ease-out both; filter: drop-shadow(0 3px 3px rgba(0,0,0,.25)); }
+.bicho.borboleta { animation: bicho-in .16s ease-out both, bicho-flap .5s ease-in-out .16s infinite alternate; }
+@keyframes bicho-in { from { transform: translate(-50%, -30%) scale(.3); opacity: 0; } to { transform: translate(-50%, -70%) scale(1); opacity: 1; } }
+@keyframes bicho-flap { from { transform: translate(-50%, -70%); } to { transform: translate(-50%, -74%) scale(1.06) rotate(-4deg); } }
+.flor-sinal { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -60%); font-size: clamp(1.8rem, 7vw, 2.6rem); animation: sinal-out .7s ease forwards; pointer-events: none; }
+@keyframes sinal-out { from { opacity: 1; transform: translate(-50%, -60%) scale(1); } to { opacity: 0; transform: translate(-50%, -110%) scale(1.2); } }
+.flor.flash-hit { border-color: #2ecc71; }
+.flor.flash-sting { border-color: var(--bad); }
+.borboleta-legenda { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 8px; padding: .7rem 1rem; font-size: .95rem; }
