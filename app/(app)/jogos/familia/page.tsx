@@ -25,13 +25,16 @@ export default function FamiliaGamePage() {
   const [loading, setLoading] = useState(false)
   const startTime = useRef(0)
   const correct = useRef(0)
-  // The backend leaves the right name out of each round, so it is looked up from the photo.
+  // The backend leaves the right name out of each round, so it is looked up from the family list,
+  // by the person's id (photo links from Supabase change every time, so they can't be the key).
+  const nameById = useRef(new Map<number, string>())
   const nameByPhoto = useRef(new Map<string, string>())
 
   const start = async (diff: string) => {
     setLoading(true)
     try {
       const [data, family] = await Promise.all([api.games.face.start(diff), api.family.list()])
+      nameById.current = new Map(family.map(m => [m.id, m.name] as const))
       nameByPhoto.current = new Map(family.flatMap(m => (m.photo_url ? [[m.photo_url, m.name] as const] : [])))
       setDifficulty(diff)
       setSessionId(data.session_id)
@@ -52,7 +55,8 @@ export default function FamiliaGamePage() {
   const answer = (pick: string | null) => {
     const q = questions[current]
     if (feedback || !q) return
-    const right = nameByPhoto.current.get(q.photo_url) ?? ''
+    const right = (q.family_member_id !== undefined ? nameById.current.get(q.family_member_id) : undefined)
+      ?? nameByPhoto.current.get(q.photo_url) ?? ''
     const ok = pick !== null && pick === right
     if (ok) correct.current++
     setFeedback({ ok, pick, ans: right })

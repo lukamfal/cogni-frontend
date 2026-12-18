@@ -80,6 +80,19 @@ export const api = {
         request<GameSession>(`/games/tug/finish/${session_id}`, { method: 'POST', body: JSON.stringify(data) }),
     },
 
+    pirate: {
+      start: (difficulty: string) =>
+        request<PirateConfig>('/games/pirate/start', { method: 'POST', body: JSON.stringify({ game_type: 'pirate', difficulty }) }),
+      finish: (session_id: number, data: FinishPayload) =>
+        request<GameSession>(`/games/pirate/finish/${session_id}`, { method: 'POST', body: JSON.stringify(data) }),
+    },
+    butterfly: {
+      start: (difficulty: string) =>
+        request<ButterflyConfig>('/games/butterfly/start', { method: 'POST', body: JSON.stringify({ game_type: 'butterfly', difficulty }) }),
+      finish: (session_id: number, data: FinishPayload) =>
+        request<GameSession>(`/games/butterfly/finish/${session_id}`, { method: 'POST', body: JSON.stringify(data) }),
+    },
+
     suggestDifficulty: (game_type: string) =>
       request<{ suggested_difficulty: string }>(`/games/suggest-difficulty/${game_type}`),
 
@@ -189,7 +202,20 @@ export interface PlansInfo { current: Plan; premium_games: string[]; test_mode: 
 export interface RaceConfig { session_id: number; rounds: number; opponents: number; cpu_min_ms: number; cpu_max_ms: number }
 export interface TugConfig { session_id: number; target_clicks: number; time_limit_seconds: number; countdown_seconds: number }
 
-export type Mood = 'great' | 'good' | 'neutral' | 'bad' | 'awful'
+export type PirateHat = 'pirata' | 'nenhum' | 'bone' | 'palha' | 'lenco' | 'gorro' | 'cozinheiro'
+export type PirateTheme = 'praia' | 'porto' | 'feira' | 'navio' | 'ilha'
+export interface PirateFigure {
+  /** Center of the person, in % of the scene's width and height. */
+  x: number; y: number
+  hat: PirateHat; patch: boolean; beard: boolean; shirt: number; skin: number; flip: boolean
+}
+export interface PirateScene { theme: PirateTheme; /** Width of each person, in % of the scene. */ size: number; figures: PirateFigure[] }
+export interface PirateConfig { session_id: number; rounds: number; time_limit_seconds: number; scenes: PirateScene[] }
+
+export interface ButterflyEvent { kind: 'borboleta' | 'abelha'; flower: number; delay_ms: number }
+export interface ButterflyConfig { session_id: number; flowers: number; show_ms: number; events: ButterflyEvent[] }
+
+export type Mood ='great' | 'good' | 'neutral' | 'bad' | 'awful'
 
 export interface HealthLogInput {
   log_date: string
@@ -291,6 +317,8 @@ export interface MathQuestion {
 
 export interface FaceQuestion {
   question_number: number
+  /** Which family member is in the photo. */
+  family_member_id?: number
   total_questions: number
   photo_url: string
   options: string[]

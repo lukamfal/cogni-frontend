@@ -1,4 +1,4 @@
-export type GameId = 'memory' | 'math' | 'face' | 'word' | 'race' | 'tug'
+export type GameId = 'memory' | 'math' | 'face' | 'word' | 'race' | 'tug' | 'pirate' | 'butterfly'
 
 export interface GameMeta {
   id: GameId
@@ -88,6 +88,30 @@ export const GAMES: Record<GameId, GameMeta> = {
       'Toque no botão PUXAR várias vezes seguidas.',
       'Cada toque puxa a corda para o seu lado.',
       'Faça 30 toques antes do tempo acabar para vencer.',
+    ],
+  },
+  pirate: {
+    id: 'pirate', icon: '🏴‍☠️', name: 'Ache o Pirata', tag: 'Atenção', tags: ['Atenção', 'Observação'],
+    short: 'Encontre o pirata escondido na cena',
+    long: 'Em cada cena há muita gente e um pirata escondido. Olhe com calma e toque nele. Treina atenção aos detalhes e observação.',
+    color: 'var(--pirate-color)', bg: 'var(--pirate-bg)', href: '/jogos/pirata', premium: true,
+    howTo: [
+      'Aparece uma cena cheia de pessoas: na praia, no porto, na feira...',
+      'O pirata tem chapéu preto de pirata e tapa-olho. Encontre e toque nele.',
+      'Cuidado: algumas pessoas parecem piratas, mas não têm as duas coisas.',
+      'Se precisar, toque em “Dica” para ver de que lado ele está.',
+    ],
+  },
+  butterfly: {
+    id: 'butterfly', icon: '🦋', name: 'Pegue a Borboleta', tag: 'Reflexo', tags: ['Reflexo', 'Concentração'],
+    short: 'Toque nas borboletas e deixe as abelhas',
+    long: 'Borboletas e abelhas aparecem nas flores do jardim. Toque rápido nas borboletas e deixe as abelhas passarem. Treina reflexo e concentração.',
+    color: 'var(--butterfly-color)', bg: 'var(--butterfly-bg)', href: '/jogos/borboleta', premium: true,
+    howTo: [
+      'Os bichinhos aparecem nas flores, um de cada vez.',
+      'Toque rápido na borboleta 🦋 antes que ela voe embora.',
+      'Não toque na abelha 🐝: deixe ela passar.',
+      'Cada bichinho fica pouco tempo na flor. Fique de olho!',
     ],
   },
 }
