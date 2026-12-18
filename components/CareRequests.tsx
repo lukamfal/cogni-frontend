@@ -42,7 +42,7 @@ export default function CareRequests() {
               </div>
             </div>
             <p className="care-ask-text">
-              Se você permitir, {first} vai ver seus jogos, seus pontos e o seu registro de saúde.
+              Se você permitir, {first} vai ver tudo da sua conta: seu e-mail e plano, seus jogos e pontos, o registro de saúde com remédios e observações, e os nomes da família cadastrada. Você pode tirar a permissão quando quiser, em Ajustes.
               Você pode tirar essa permissão quando quiser, em <strong>Ajustes</strong>.
             </p>
             <div className="tut-actions">

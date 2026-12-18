@@ -3,6 +3,7 @@ import LogoIcon from '@/components/LogoIcon'
 import MiniMemory from '@/components/MiniMemory'
 import ReportPreview from '@/components/ReportPreview'
 import { GAME_LIST } from '@/lib/games'
+import { FREE_FEATURES, FREE_GAMES, PREMIUM_EXTRAS, PREMIUM_GAMES, premiumPriceLabel } from '@/lib/plans'
 
 const FEATURES = [
   { icon: '🎯', title: 'Dificuldade adaptativa', desc: 'O app aprende com seu desempenho e ajusta o nível automaticamente.' },
@@ -24,6 +25,7 @@ export default function LandingPage() {
         <div className="l-nav-in">
           <div className="logo"><LogoIcon /><span className="logo-text">CogniMente</span></div>
           <div className="l-links">
+            <a href="#planos" className="l-link">Planos</a>
             <Link href="/entrar" className="l-link">Entrar</Link>
             <Link href="/cadastro" className="l-cta">Começar grátis</Link>
           </div>
@@ -38,12 +40,21 @@ export default function LandingPage() {
             <p className="l-desc fade-up" style={{ animationDelay: '.14s' }}>
               Jogos simples criados especialmente para idosos. Memória, raciocínio e reconhecimento, no seu ritmo, todo dia.
             </p>
-            <div className="l-actions fade-up" style={{ animationDelay: '.2s' }}>
-              <Link href="/cadastro" className="btn-black">Começar agora, é grátis</Link>
-              <Link href="/entrar" className="btn-ghost">Já tenho conta</Link>
+            <div className="l-enter fade-up" style={{ animationDelay: '.2s' }}>
+              <Link href="/entrar?perfil=paciente" className="l-enter-opt">
+                <span className="l-enter-icon">🎮</span>
+                <span><span className="l-enter-name">Entrar como paciente</span><span className="l-enter-desc">Jogar e exercitar a mente</span></span>
+              </Link>
+              <Link href="/entrar?perfil=acompanhante" className="l-enter-opt">
+                <span className="l-enter-icon">👀</span>
+                <span><span className="l-enter-name">Entrar como acompanhante</span><span className="l-enter-desc">Ver o progresso de um familiar</span></span>
+              </Link>
             </div>
+            <p className="l-enter-new fade-up" style={{ animationDelay: '.24s' }}>
+              Primeira vez aqui? <Link href="/cadastro" className="link">Criar conta grátis</Link>
+            </p>
             <div className="l-stats fade-up" style={{ animationDelay: '.28s' }}>
-              {[[String(GAME_LIST.length), 'jogos cognitivos'], ['3', 'níveis de dificuldade'], ['100%', 'gratuito']].map(([v, l]) => (
+              {[[String(GAME_LIST.length), 'jogos cognitivos'], ['3', 'níveis de dificuldade'], ['Grátis', 'para começar']].map(([v, l]) => (
                 <div key={l}><div className="l-stat-val">{v}</div><div className="l-stat-label">{l}</div></div>
               ))}
             </div>
@@ -56,14 +67,42 @@ export default function LandingPage() {
         <div className="l-section">
           <div className="tag">Os jogos</div>
           <h2 className="l-h2">{GAME_LIST.length} jogos para estimular<br />cada área da mente</h2>
+          <p className="l-sub">{FREE_GAMES.length} jogos grátis para todo mundo e {PREMIUM_GAMES.length} jogos especiais no plano ⭐ Premium.</p>
           <div className="grid-2">
             {GAME_LIST.map((g, i) => (
-              <div key={g.id} className="l-game card fade-up" style={{ animationDelay: `${i * 0.07}s` }}>
+              <div key={g.id} className={`l-game card fade-up ${g.premium ? 'is-premium' : ''}`} style={{ animationDelay: `${i * 0.07}s` }}>
+                {g.premium && <span className="chip premium l-game-badge">⭐ Só no Premium</span>}
                 <div className="l-game-icon">{g.icon}</div>
                 <div className="l-game-name">{g.name}</div>
                 <div className="l-game-desc">{g.long}</div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="wrap" id="planos">
+        <div className="l-section">
+          <div className="tag">Planos</div>
+          <h2 className="l-h2">Comece grátis.<br />Vá além com o Premium.</h2>
+          <div className="plans l-plans">
+            <section className="plan card" aria-labelledby="l-plan-free">
+              <h3 id="l-plan-free" className="plan-name">Grátis</h3>
+              <div className="plan-price">R$ 0</div>
+              <ul className="plan-list">{FREE_FEATURES.map(f => <li key={f}>{f}</li>)}</ul>
+              <Link href="/cadastro" className="btn-outline">Criar conta grátis</Link>
+            </section>
+            <section className="plan premium card" aria-labelledby="l-plan-premium">
+              <span className="plan-badge">Mais completo</span>
+              <h3 id="l-plan-premium" className="plan-name">⭐ Premium</h3>
+              <div className="plan-price">{premiumPriceLabel()}</div>
+              <ul className="plan-list">
+                <li>Tudo do plano Grátis</li>
+                {PREMIUM_GAMES.map(g => <li key={g.id}>{g.icon} {g.name}: {g.short.toLowerCase()}</li>)}
+                {PREMIUM_EXTRAS.map(f => <li key={f}>{f}</li>)}
+              </ul>
+              <Link href="/cadastro?perfil=paciente" className="btn-primary">Criar conta e assinar</Link>
+            </section>
           </div>
         </div>
       </section>
@@ -129,7 +168,7 @@ export default function LandingPage() {
       <section className="wrap">
         <div className="l-cta-box">
           <h2 className="l-cta-title">Comece hoje mesmo.</h2>
-          <p className="l-cta-desc">Grátis, simples e feito para você.</p>
+          <p className="l-cta-desc">Grátis para começar, simples e feito para você. Assine o Premium quando quiser.</p>
           <Link href="/cadastro" className="btn-white">Criar minha conta</Link>
         </div>
       </section>

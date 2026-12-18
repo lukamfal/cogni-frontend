@@ -10,7 +10,8 @@ import { useRouter } from 'next/navigation'
 interface AuthContextType {
   user: User | null
   loading: boolean
-  login: (email: string, password: string) => Promise<void>
+  /** With `as`, refuses (without signing in) an account of the other kind. */
+  login: (email: string, password: string, as?: Role) => Promise<void>
   register: (name: string, email: string, password: string, role: Role) => Promise<void>
   logout: () => void
   /** Replace the signed-in user, e.g. after the plan changes. */
@@ -36,8 +37,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .finally(() => setLoading(false))
   }, [])
 
-  const login = async (email: string, password: string) => {
+  const login = async (email: string, password: string, as?: Role) => {
     const res = await api.auth.login(email, password)
+    if (as && res.user.role !== as) {
+      throw new Error(res.user.role === 'caregiver'
+        ? 'Esta conta é de acompanhante. Toque em “Acompanhante” acima e entre de novo.'
+        : 'Esta conta é de paciente. Toque em “Paciente” acima e entre de novo.')
+    }
     localStorage.setItem('cogni_token', res.access_token)
     setUser(res.user)
     router.push(homeFor(res.user))

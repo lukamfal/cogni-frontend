@@ -6,8 +6,13 @@ import { useAuth } from '@/hooks/useAuth'
 import LogoIcon from '@/components/LogoIcon'
 import type { Role } from '@/lib/api'
 
+const ROLES: { id: Role; param: string; icon: string; name: string; desc: string }[] = [
+  { id: 'elder', param: 'paciente', icon: '🎮', name: 'Paciente', desc: 'Jogar e exercitar a mente' },
+  { id: 'caregiver', param: 'acompanhante', icon: '👀', name: 'Acompanhante', desc: 'Ver o progresso de um familiar' },
+]
+
 /** Shared sign-in / sign-up card. */
-export default function AuthForm({ kind }: { kind: 'signin' | 'signup' }) {
+export default function AuthForm({ kind, initialRole = 'elder' }: { kind: 'signin' | 'signup'; initialRole?: Role }) {
   const up = kind === 'signup'
   const { login, register } = useAuth()
   const [name, setName] = useState('')
@@ -15,7 +20,7 @@ export default function AuthForm({ kind }: { kind: 'signin' | 'signup' }) {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
-  const [role, setRole] = useState<Role>('elder')
+  const [role, setRole] = useState<Role>(initialRole)
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -26,7 +31,7 @@ export default function AuthForm({ kind }: { kind: 'signin' | 'signup' }) {
     setLoading(true)
     try {
       if (up) await register(name.trim(), email.trim(), password, role)
-      else await login(email.trim(), password)
+      else await login(email.trim(), password, role)
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : up ? 'Erro ao cadastrar' : 'Erro ao entrar')
     } finally {
@@ -43,22 +48,17 @@ export default function AuthForm({ kind }: { kind: 'signin' | 'signup' }) {
           <span className="logo-text" style={{ fontSize: '1.4rem' }}>CogniMente</span>
         </div>
         <h1 className="auth-title">{up ? 'Criar conta grátis' : 'Bem-vindo de volta!'}</h1>
-        <p className="auth-sub">{up ? 'Como você vai usar o CogniMente?' : 'Entre para continuar.'}</p>
+        <p className="auth-sub">{up ? 'Como você vai usar o CogniMente?' : 'Você vai entrar como:'}</p>
 
-        {up && (
-          <div className="role-pick" role="radiogroup" aria-label="Como você vai usar o CogniMente">
-            <button type="button" role="radio" aria-checked={role === 'elder'} className={`role-opt ${role === 'elder' ? 'sel' : ''}`} onClick={() => setRole('elder')}>
-              <span className="role-icon">🎮</span>
-              <span className="role-name">Quero jogar</span>
-              <span className="role-desc">Exercitar a mente com os jogos</span>
+        <div className="role-pick" role="radiogroup" aria-label={up ? 'Como você vai usar o CogniMente' : 'Entrar como'}>
+          {ROLES.map(o => (
+            <button key={o.id} type="button" role="radio" aria-checked={role === o.id} className={`role-opt ${role === o.id ? 'sel' : ''}`} onClick={() => { setRole(o.id); setError('') }}>
+              <span className="role-icon">{o.icon}</span>
+              <span className="role-name">{o.name}</span>
+              <span className="role-desc">{o.desc}</span>
             </button>
-            <button type="button" role="radio" aria-checked={role === 'caregiver'} className={`role-opt ${role === 'caregiver' ? 'sel' : ''}`} onClick={() => setRole('caregiver')}>
-              <span className="role-icon">👀</span>
-              <span className="role-name">Quero acompanhar</span>
-              <span className="role-desc">Ver o progresso de um familiar</span>
-            </button>
-          </div>
-        )}
+          ))}
+        </div>
         {up && role === 'caregiver' && (
           <p className="role-note">Depois do cadastro, você pede para acompanhar pelo e-mail da pessoa. Ela precisa permitir.</p>
         )}
@@ -86,7 +86,7 @@ export default function AuthForm({ kind }: { kind: 'signin' | 'signup' }) {
         {error && <div className="auth-error shake" role="alert">{error}</div>}
 
         <button type="submit" className="btn-primary" disabled={loading}>
-          {loading ? (up ? 'Criando conta...' : 'Entrando...') : (up ? 'Criar conta grátis' : 'Entrar')}
+          {loading ? (up ? 'Criando conta...' : 'Entrando...') : (up ? 'Criar conta grátis' : `Entrar como ${role === 'caregiver' ? 'acompanhante' : 'paciente'}`)}
         </button>
 
         {!up && <Link href="/esqueci-senha" className="link" style={{ alignSelf: 'center' }}>Esqueci a senha</Link>}
@@ -100,7 +100,7 @@ export default function AuthForm({ kind }: { kind: 'signin' | 'signup' }) {
 
         <p className="auth-switch">
           {up ? 'Já tem conta?' : 'Não tem conta?'}{' '}
-          <Link href={up ? '/entrar' : '/cadastro'} className="link">{up ? 'Entrar' : 'Cadastre-se grátis'}</Link>
+          <Link href={`${up ? '/entrar' : '/cadastro'}?perfil=${ROLES.find(o => o.id === role)!.param}`} className="link">{up ? 'Entrar' : 'Cadastre-se grátis'}</Link>
         </p>
       </form>
     </main>

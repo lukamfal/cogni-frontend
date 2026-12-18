@@ -1,4 +1,4 @@
-export type GameId = 'memory' | 'math' | 'face' | 'word' | 'race' | 'tug' | 'pirate' | 'butterfly'
+export type GameId = 'memory' | 'math' | 'face' | 'word' | 'race' | 'tug' | 'butterfly'
 
 export interface GameMeta {
   id: GameId
@@ -88,18 +88,6 @@ export const GAMES: Record<GameId, GameMeta> = {
       'Toque no botão PUXAR várias vezes seguidas.',
       'Cada toque puxa a corda para o seu lado.',
       'Faça 30 toques antes do tempo acabar para vencer.',
-    ],
-  },
-  pirate: {
-    id: 'pirate', icon: '🏴‍☠️', name: 'Ache o Pirata', tag: 'Atenção', tags: ['Atenção', 'Observação'],
-    short: 'Encontre o pirata escondido na cena',
-    long: 'Em cada cena há muita gente e um pirata escondido. Olhe com calma e toque nele. Treina atenção aos detalhes e observação.',
-    color: 'var(--pirate-color)', bg: 'var(--pirate-bg)', href: '/jogos/pirata', premium: true,
-    howTo: [
-      'Aparece uma cena cheia de pessoas: na praia, no porto, na feira...',
-      'O pirata tem chapéu preto de pirata e tapa-olho. Encontre e toque nele.',
-      'Cuidado: algumas pessoas parecem piratas, mas não têm as duas coisas.',
-      'Se precisar, toque em “Dica” para ver de que lado ele está.',
     ],
   },
   butterfly: {
