@@ -80,12 +80,6 @@ export const api = {
         request<GameSession>(`/games/tug/finish/${session_id}`, { method: 'POST', body: JSON.stringify(data) }),
     },
 
-    pirate: {
-      start: (difficulty: string) =>
-        request<PirateConfig>('/games/pirate/start', { method: 'POST', body: JSON.stringify({ game_type: 'pirate', difficulty }) }),
-      finish: (session_id: number, data: FinishPayload) =>
-        request<GameSession>(`/games/pirate/finish/${session_id}`, { method: 'POST', body: JSON.stringify(data) }),
-    },
     butterfly: {
       start: (difficulty: string) =>
         request<ButterflyConfig>('/games/butterfly/start', { method: 'POST', body: JSON.stringify({ game_type: 'butterfly', difficulty }) }),
@@ -202,16 +196,6 @@ export interface PlansInfo { current: Plan; premium_games: string[]; test_mode: 
 export interface RaceConfig { session_id: number; rounds: number; opponents: number; cpu_min_ms: number; cpu_max_ms: number }
 export interface TugConfig { session_id: number; target_clicks: number; time_limit_seconds: number; countdown_seconds: number }
 
-export type PirateHat = 'pirata' | 'nenhum' | 'bone' | 'palha' | 'lenco' | 'gorro' | 'cozinheiro'
-export type PirateTheme = 'praia' | 'porto' | 'feira' | 'navio' | 'ilha'
-export interface PirateFigure {
-  /** Center of the person, in % of the scene's width and height. */
-  x: number; y: number
-  hat: PirateHat; patch: boolean; beard: boolean; shirt: number; skin: number; flip: boolean
-}
-export interface PirateScene { theme: PirateTheme; /** Width of each person, in % of the scene. */ size: number; figures: PirateFigure[] }
-export interface PirateConfig { session_id: number; rounds: number; time_limit_seconds: number; scenes: PirateScene[] }
-
 export interface ButterflyEvent { kind: 'borboleta' | 'abelha'; flower: number; delay_ms: number }
 export interface ButterflyConfig { session_id: number; flowers: number; show_ms: number; events: ButterflyEvent[] }
 
@@ -230,6 +214,9 @@ export interface HealthLogInput {
 export interface HealthLog extends HealthLogInput {
   id: number
   exercise_minutes: number
+  water_goal?: number
+  steps?: number
+  steps_goal?: number
 }
 
 export interface HealthSummary {
@@ -237,6 +224,10 @@ export interface HealthSummary {
   avg_sleep_hours: number
   most_common_mood: Mood | null
   logs_this_week: number
+  avg_steps?: number
+  avg_exercise_minutes?: number
+  /** 0 to 1: share of this week's records with the medicine taken. */
+  medication_adherence?: number
 }
 
 export interface FollowingLink {
@@ -255,10 +246,18 @@ export interface Follower { id: number; caregiver_name: string; caregiver_email:
 export interface ElderOverview {
   elder_id: number
   elder_name: string
+  elder_email: string
+  plan: Plan
+  member_since: string | null
+  following_since: string | null
   summary: Summary
+  /** Up to the last 300 finished games, newest first. */
   recent_sessions: GameSession[]
   health_summary: HealthSummary
   health_week: HealthLog[]
+  /** Last 30 days of health records, newest first. */
+  health_history: HealthLog[]
+  family: { name: string; relation: string }[]
 }
 
 export interface User {

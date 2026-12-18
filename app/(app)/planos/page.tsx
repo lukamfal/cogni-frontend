@@ -5,10 +5,8 @@ import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { useAuth } from '@/hooks/useAuth'
 import { api, PlansInfo } from '@/lib/api'
-import { GAME_LIST, GameId, GAMES, toast } from '@/lib/games'
-
-const FREE_GAMES = GAME_LIST.filter(g => !g.premium)
-const PREMIUM_GAMES = GAME_LIST.filter(g => g.premium)
+import { GameId, GAMES, toast } from '@/lib/games'
+import { FREE_FEATURES, PREMIUM_EXTRAS, PREMIUM_GAMES, premiumPriceLabel } from '@/lib/plans'
 
 export default function PlanosPage() {
   // useSearchParams needs a Suspense boundary in a statically built page.
@@ -42,7 +40,7 @@ function Planos() {
     <div className="stack">
       <div className="fade-up">
         <h1 className="page-title">⭐ Planos</h1>
-        <p className="page-sub">O CogniMente é grátis. O Premium libera os jogos especiais.</p>
+        <p className="page-sub">Comece grátis. O Premium libera {PREMIUM_GAMES.length} jogos especiais e as novidades que vierem.</p>
       </div>
 
       {wanted?.premium && !premium && (
@@ -58,21 +56,18 @@ function Planos() {
           <h2 id="plan-free" className="plan-name">Grátis</h2>
           <div className="plan-price">R$ 0</div>
           <ul className="plan-list">
-            <li>{FREE_GAMES.length} jogos: {FREE_GAMES.map(g => g.name).join(', ')}</li>
-            <li>Registro de saúde, remédios e check-in</li>
-            <li>Família acompanhando o progresso</li>
-            <li>Pausa para descanso e tutorial</li>
+            {FREE_FEATURES.map(f => <li key={f}>{f}</li>)}
           </ul>
         </section>
 
         <section className={`plan premium card fade-up ${premium ? 'current' : ''}`} style={{ animationDelay: '.06s' }} aria-labelledby="plan-premium">
           {premium && <span className="plan-badge">Seu plano</span>}
           <h2 id="plan-premium" className="plan-name">⭐ Premium</h2>
-          <div className="plan-price">Preço a definir</div>
+          <div className="plan-price">{premiumPriceLabel()}</div>
           <ul className="plan-list">
             <li>Tudo do plano Grátis</li>
             {PREMIUM_GAMES.map(g => <li key={g.id}>{g.icon} {g.name}: {g.short.toLowerCase()}</li>)}
-            <li>Os próximos jogos especiais, assim que saírem</li>
+            {PREMIUM_EXTRAS.map(f => <li key={f}>{f}</li>)}
           </ul>
 
           {user?.role === 'caregiver' ? (

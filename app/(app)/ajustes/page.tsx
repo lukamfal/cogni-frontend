@@ -131,7 +131,7 @@ function Followers() {
           <div key={f.id} className="set-row">
             <div>
               <div className="set-label">{f.caregiver_name}</div>
-              <div className="set-sub">{f.caregiver_email} · vê seus jogos e sua saúde</div>
+              <div className="set-sub">{f.caregiver_email} · vê seus jogos, saúde, remédios e observações</div>
             </div>
             {confirm === f.id ? (
               <div className="confirm-row">
